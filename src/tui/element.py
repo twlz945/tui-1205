@@ -1,7 +1,7 @@
 from tui.data import Area, Box, Sizing
 from tui.style import BorderStyle, SINGLE
 from tui.out import displayWidth_ch, displayWidth_str, rowing, Drawer
-from tui.layout import Layout, NoneLayout
+from tui.layout import Layout, NoneLayout, Vflow
 
 class Element:
     def __init__(self, x:int, y:int, w:int, h:int):
@@ -39,7 +39,7 @@ class  Container(Element):
     def __init__(self, x: int, y: int, w: int, h: int):
         super().__init__(x, y, w, h)
         self.elements: list[Element] = []
-        self.layout:Layout = NoneLayout()
+        self.layout:Layout = Vflow()
 
     def add(self, element:Element):
         self.elements.append(element)
@@ -51,8 +51,11 @@ class  Container(Element):
 
     def lay(self, area: Area):
         super().lay(area)
-        boxes = [element.measure() for element in self.elements]
-        areas = self.layout.allocate(self.area, boxes)
+        if isinstance(self.layout, NoneLayout):
+            areas = [element.area for element in self.elements]
+        else:
+            boxes = [element.measure() for element in self.elements]
+            areas = self.layout.allocate(self.area, boxes)
         for element, child in zip(self.elements, areas):
             element.lay(child)
     
@@ -92,18 +95,32 @@ class Border(Element):
     def draw(self, out: Drawer):
         out.draws(self.area, self.border)
 
-class Window(Container):
+class Window(Element):
     def __init__(self, x: int=1, y: int=1, w: int=32, h: int=16, name:str="New window"):
         super().__init__(x, y, w, h)
         self.border = Border(x, y, w, h)
         self.titel = Text(name)
         self.titel.lay(Area(self.x + 1, self.y, self.w - 2, 1))
+        self.panel = Container(**self.panelArea.unpack())
+
+    @property
+    def panelArea(self) -> Area:
+        return Area(self.x + 1, self.y + 1, self.w - 2, self.h - 2)
 
     def draw(self, out: Drawer):
         self.border.draw(out)
         self.titel.draw(out)
-        with out.enterArea(Area(self.x + 1, self.y + 1, self.w - 1, self.h - 1)):
-            return super().draw(out)
+        with out.enterArea(self.panelArea):
+            self.panel.draw(out)
+
+    def add(self, element:Element):
+        self.panel.add(element)
+
+    def lay(self, area: Area):
+        self.area = area
+        self.border.lay(Area(**self.area.unpack()))
+        self.titel.lay(Area(self.x + 1, self.y, self.w - 2, 1))
+        self.panel.lay(self.panelArea)
 
     def setTitel(self, text):
         self.titel.setText(text)
