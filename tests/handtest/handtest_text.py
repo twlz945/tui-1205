@@ -3,9 +3,7 @@ from tools import wait
 
 with tui.App() as app:
     
-    text = tui.Text("hello,world!")
-    text.area.row = 1
-    text.area.col = 1
+    text = tui.Text(1, 1, 12, 1, "hello,world!")
     app.add(text)
     app.flush()
     

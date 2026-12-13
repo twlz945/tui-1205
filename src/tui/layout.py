@@ -18,11 +18,11 @@ class NoneLayout(Layout):
 class Vflow(Layout):
     def allocate(self, area: Area, args: list[Box]) -> list[Area]:
         out = []
-        r = area.row
+        r = area.y
         for box in args:
             out.append(Area(
-                row=r,
-                col=area.col,
+                y=r,
+                x=area.x,
                 h=box.h,
                 w=box.w
             ))

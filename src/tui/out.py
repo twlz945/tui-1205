@@ -103,8 +103,8 @@ class Drawer:
             c += displayWidth_ch(ch)
 
     def draws(self, area:Area, rows:list[str]):
-        for r, arow in enumerate(rows, start=area.row):
-            self.draw(r, area.col, arow)
+        for r, arow in enumerate(rows, start=area.y):
+            self.draw(r, area.x, arow)
 
     def clean(self) -> None:
         self.write("\x1b[2J")

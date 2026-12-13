@@ -4,7 +4,7 @@ from .element import Element, Container
 class App:
     def __init__(self) -> None:
         self.out = Drawer()
-        self.root = Container(self.out.area)
+        self.root = Container(**self.out.area.unpack())
 
     def __enter__(self) -> App:
         self.out.enter()

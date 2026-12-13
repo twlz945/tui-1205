@@ -3,20 +3,23 @@ from enum import Enum
 
 @dataclass
 class Area:
-    row:int
-    col:int
+    y:int
+    x:int
     h:int
     w:int
 
     def isEmpty(self) -> bool:
         return True if (self.h <= 0 or self.w <= 0) else False
+
+    def unpack(self) -> dict:
+        return {"x":self.x, "y":self.y, "w":self.w, "h":self.h}
          
     def clip(self, area:Area) -> Area:
-        top = max(self.row, area.row)
-        left = max(self.col, area.col)
-        botton = min(self.row + self.h, area.row + area.h)
-        right = min(self.col + self.w, area.col + area.w)
-        return Area(top, left, botton - top, right - left)
+        top = max(self.y, area.y)
+        left = max(self.x, area.x)
+        bottom = min(self.y + self.h, area.y + area.h)
+        right = min(self.x + self.w, area.x + area.w)
+        return Area(y=top, x=left, h=bottom - top, w=right - left)
 
 @dataclass
 class Point:
@@ -24,10 +27,10 @@ class Point:
     col:int
 
     def isin(self, area:Area) -> bool:
-        return (self.row >= area.row
-                and self.col >= area.col
-                and self.row < area.row + area.h
-                and self.col < area.col + area.w)
+        return (self.row >= area.y
+                and self.col >= area.x
+                and self.row < area.y + area.h
+                and self.col < area.x + area.w)
 
 class Sizing(Enum):
     SUSPEND = 0     # 悬浮，不改变位置，目前无用
