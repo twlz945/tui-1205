@@ -31,15 +31,16 @@ class Point:
 
 class Sizing(Enum):
     SUSPEND = 0     # 悬浮，不改变位置，目前无用
-    CONTENT = 1     
+    CONTENT = 1     # 留着总比删了好 
     FIXED = 2       # 定宽/高
     FLEX = 3     
 
+# Layout传值用
 @dataclass
 class Box:
     h: int
     w: int
-    size: "Sizing"
+    size: Sizing
 
 @dataclass
 class Size:

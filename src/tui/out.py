@@ -96,12 +96,15 @@ class Drawer:
             self.move(row, col)
             self.write(ch)
 
-    # 迟早要边缘检测的，上面也是
-    def draw(self, area:Area, string:str) -> None:
-        c = area.col
+    def draw(self, row:int, col:int, string:str, limit:int=100) -> None:
+        c = col
         for ch in string:
-            self.put(area.row, c, ch)
+            self.put(row, c, ch)
             c += displayWidth_ch(ch)
+
+    def draws(self, area:Area, rows:list[str]):
+        for r, arow in enumerate(rows, start=area.row):
+            self.draw(r, area.col, arow)
 
     def clean(self) -> None:
         self.write("\x1b[2J")
