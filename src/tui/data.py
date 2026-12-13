@@ -3,10 +3,10 @@ from enum import Enum
 
 @dataclass
 class Area:
-    y:int
     x:int
-    h:int
+    y:int
     w:int
+    h:int
 
     def isEmpty(self) -> bool:
         return True if (self.h <= 0 or self.w <= 0) else False
@@ -19,7 +19,7 @@ class Area:
         left = max(self.x, area.x)
         bottom = min(self.y + self.h, area.y + area.h)
         right = min(self.x + self.w, area.x + area.w)
-        return Area(y=top, x=left, h=bottom - top, w=right - left)
+        return Area(x=left, y=top, w=right - left, h=bottom - top)
 
 @dataclass
 class Point:
@@ -41,12 +41,12 @@ class Sizing(Enum):
 # Layout传值用
 @dataclass
 class Box:
-    h: int
     w: int
+    h: int
     size: Sizing
 
 @dataclass
 class Size:
-    h:int
     w:int
+    h:int
    

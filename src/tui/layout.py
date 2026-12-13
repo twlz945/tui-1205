@@ -21,10 +21,10 @@ class Vflow(Layout):
         r = area.y
         for box in args:
             out.append(Area(
-                y=r,
                 x=area.x,
-                h=box.h,
-                w=box.w
+                y=r,
+                w=box.w,
+                h=box.h
             ))
             r += box.h
         return out

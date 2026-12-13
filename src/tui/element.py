@@ -13,7 +13,7 @@ class Element:
 
     @property
     def area(self) -> Area:
-        return Area(self.y, self.x, self.h, self.w)
+        return Area(self.x, self.y, self.w, self.h)
 
     @area.setter
     def area(self, value:Area):
@@ -33,7 +33,7 @@ class Element:
         self.h = h
 
     def measure(self) -> Box:
-        return Box(h=self.h, w=self.w, size=self.size)
+        return Box(w=self.w, h=self.h, size=self.size)
 
 class  Container(Element):
     def __init__(self, x: int, y: int, w: int, h: int):
@@ -46,7 +46,7 @@ class  Container(Element):
 
     def draw(self, out: Drawer):
         for element in self.elements:
-            with out.enterArea(element.area):
+            with out.enterArea(element.area):   # 由父件进入子件区域
                 element.draw(out)
 
     def lay(self, area: Area):
@@ -58,8 +58,8 @@ class  Container(Element):
     
 # 估计还要做对齐标志，但管不了这么多了
 class Text(Element):
-    def __init__(self, x: int, y: int, w: int, h: int, text=""):
-        super().__init__(x, y, w, h)
+    def __init__(self, text=""):
+        super().__init__(0, 0, 0, 0)
         self.setText(text)
 
     def setText(self, text:str):
@@ -92,3 +92,18 @@ class Border(Element):
     def draw(self, out: Drawer):
         out.draws(self.area, self.border)
 
+class Window(Container):
+    def __init__(self, x: int=1, y: int=1, w: int=32, h: int=16, name:str="New window"):
+        super().__init__(x, y, w, h)
+        self.border = Border(x, y, w, h)
+        self.titel = Text(name)
+        self.titel.lay(Area(self.x + 1, self.y, self.w - 2, 1))
+
+    def draw(self, out: Drawer):
+        self.border.draw(out)
+        self.titel.draw(out)
+        with out.enterArea(Area(self.x + 1, self.y + 1, self.w - 1, self.h - 1)):
+            return super().draw(out)
+
+    def setTitel(self, text):
+        self.titel.setText(text)

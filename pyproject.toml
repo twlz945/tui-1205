@@ -19,3 +19,7 @@ dependencies = []
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/tui"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

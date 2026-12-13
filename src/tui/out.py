@@ -50,7 +50,7 @@ def rowing(string, limit=100) -> list[str]:
 
 def TerminalArea() -> Area:
     w, h = shutil.get_terminal_size()
-    return Area(1, 1, h, w)
+    return Area(1, 1, w, h)
 
 class Drawer:
     def __init__(self, out=sys.stdout) -> None:
