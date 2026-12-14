@@ -1,0 +1,26 @@
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# 测试 / 检查工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# 构建产物
+build/
+dist/
+*.egg-info/
+*.whl
+*.tar.gz
+
+# 虚拟环境
+.venv/
+venv/
+env/
