@@ -14,3 +14,16 @@ clannad''')
 
     tools.wait()
 
+    nwin = tui.Window(1, 1, 12, 6, name="hello")
+    nwin.size = tui.Sizing.FLEX
+    win.add(nwin)
+    app.flush()
+
+    tools.wait()
+
+    win.setLayout(tui.Vfill())
+    app.flush()
+
+    tools.wait()
+
+

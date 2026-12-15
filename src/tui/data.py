@@ -44,6 +44,7 @@ class Box:
     w: int
     h: int
     size: Sizing
+    wight: int = 1
 
 @dataclass
 class Size:

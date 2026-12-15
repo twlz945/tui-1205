@@ -92,6 +92,10 @@ class Border(Element):
         self.border.extend([b.v + " " * (self.w - 2) + b.v] * (self.h - 2))
         self.border.append(b.bl + b.h * (self.w - 2) + b.br)
 
+    def lay(self, area: Area):
+        self.setSize(area.w, area.h)
+        return super().lay(area)
+
     def draw(self, out: Drawer):
         out.draws(self.area, self.border)
 
@@ -102,6 +106,9 @@ class Window(Element):
         self.titel = Text(name)
         self.titel.lay(Area(self.x + 1, self.y, self.w - 2, 1))
         self.panel = Container(**self.panelArea.unpack())
+
+    def setLayout(self, layout:Layout):
+        self.panel.layout = layout
 
     @property
     def panelArea(self) -> Area:
