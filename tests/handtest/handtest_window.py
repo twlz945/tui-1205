@@ -26,4 +26,12 @@ clannad''')
 
     tools.wait()
 
+    longlongtext = '''命名约定决定什么被测：test_*.py / *_test.py，函数 test_*，类 Test*（且不要写 __init__）。
+断言就是 assert：不需要 assertEqual 那一套；异常用 pytest.raises，浮点用 pytest.approx。'''
+    text.setText(longlongtext)
+    app.flush()
+
+    tools.wait()
+
+
 

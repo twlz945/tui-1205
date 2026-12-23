@@ -3,6 +3,7 @@ from tui.style import BorderStyle, SINGLE
 from tui.out import displayWidth_ch, displayWidth_str, rowing, Drawer
 from tui.layout import Layout, NoneLayout, Vflow
 
+
 class Element:
     def __init__(self, x:int, y:int, w:int, h:int):
         self.x = x
@@ -35,6 +36,7 @@ class Element:
     def measure(self) -> Box:
         return Box(w=self.w, h=self.h, size=self.size)
 
+
 class  Container(Element):
     def __init__(self, x: int, y: int, w: int, h: int):
         super().__init__(x, y, w, h)
@@ -59,6 +61,7 @@ class  Container(Element):
         for element, child in zip(self.elements, areas):
             element.lay(child)
     
+
 # 估计还要做对齐标志，但管不了这么多了
 class Text(Element):
     def __init__(self, text=""):
@@ -98,6 +101,7 @@ class Border(Element):
 
     def draw(self, out: Drawer):
         out.draws(self.area, self.border)
+
 
 class Window(Element):
     def __init__(self, x: int=1, y: int=1, w: int=32, h: int=16, name:str="New window"):
