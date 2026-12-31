@@ -1,10 +1,11 @@
-from tui.data import Area, Box, Sizing
-from tui.style import BorderStyle, SINGLE
-from tui.out import displayWidth_ch, displayWidth_str, rowing, Drawer
-from tui.layout import Layout, NoneLayout, Vflow
+from .data import Area, Box, Sizing
+from .style import BorderStyle, SINGLE
+from .out import displayWidth_ch, displayWidth_str, rowing, Drawer
+from .layout import Layout, NoneLayout, Vflow
+from .event import Event, EventSource, EventListener, EventBroadcast
 
 
-class Element:
+class Element(EventListener):
     def __init__(self, x:int, y:int, w:int, h:int):
         self.x = x
         self.y = y 

@@ -1,0 +1,3 @@
+import tui
+
+class Keych(tui.Text):...
